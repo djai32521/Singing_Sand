@@ -5,7 +5,7 @@ import { plate, field, rim, tones } from "./plates.js"; import { target, judge, 
 export const TASKS = [
   { id: "x", at: "sq", kind: "shape", lock: "sq", st: { f: [232], s: 0.125, q: [] }, goal: { f: [160], s: 0.125, q: [] } },
   { id: "dia", at: "sq", kind: "shape", lock: "fq", st: { f: [160], s: 0.125, q: [] }, goal: { f: [160], s: 0, q: [] } },
-  { id: "finger", at: "sq", kind: "shape", lock: "fs", fing: 1, st: { f: [400], s: 0.048, q: [] }, goal: { f: [400], s: 0.048, q: [[0.36, 0.36]] } },
+  { id: "finger", at: "sq", kind: "shape", lock: "fs", fing: 1, cov: 0.66, st: { f: [400], s: 0.048, q: [] }, goal: { f: [400], s: 0.048, q: [[0.36, 0.36]] } },
   { id: "four", at: "sq", kind: "zone", lock: "q", two: 1, st: { f: [200, 520], s: 0.08, q: [] }, zone: [[0.25, 0.25, 0.1], [0.75, 0.25, 0.1], [0.75, 0.75, 0.1], [0.25, 0.75, 0.1]], need: 0.7, goal: { f: [160, 320], s: 0, q: [] } },
   { id: "v3", at: "re", kind: "shape", lock: "q", st: { f: [250], s: 0.0488, q: [] }, goal: { f: [360], s: 0, q: [] } },
   { id: "h2", at: "re", kind: "shape", lock: "q", st: { f: [420], s: 0.3553, q: [] }, goal: { f: [304], s: 0, q: [] } },
@@ -28,5 +28,5 @@ export function check(t, S, F, i = 0) {
   if (t.kind === "still") { const r = F.rms / loudest(t); return { v: Math.max(0, Math.min(1, 1 - (r - 0.15) / 0.85)), ok: r < 0.15, still: r }; }
   if (S.on < S.n * 0.5) return { v: 0, ok: false, few: true };
   if (t.kind === "zone") { const q = inside(S, t.zone), low = Math.min(...q.each) * t.zone.length; return { v: Math.min(1, q.all / t.need), ok: q.all >= t.need && low >= t.need * 0.45, all: q.all, each: q.each }; }
-  const j = judge(S, goalOf(t, i)); return { v: Math.max(0, Math.min(1, j.fit / 0.66)) * Math.min(1, 0.4 + 0.6 * (j.cover / 0.8)), ok: j.fit > 0.66 && j.cover > 0.8, ...{ fit: j.fit, cover: j.cover } };
+  const j = judge(S, goalOf(t, i)), cv = t.cov ?? 0.8; return { v: Math.max(0, Math.min(1, j.fit / 0.66)) * Math.min(1, 0.4 + 0.6 * (j.cover / cv)), ok: j.fit > 0.66 && j.cover > cv, ...{ fit: j.fit, cover: j.cover } };
 }
