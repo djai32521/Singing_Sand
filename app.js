@@ -12,8 +12,8 @@ const setF = (f, i = G.sel) => { G.f[i] = Math.max(FMIN, Math.min(FMAX, f)); dir
 const drive = (on) => { G.drive = on; if (on) { A.wake(); G.off = 0; } ringUI(); };
 function load(o) { usePlate(o.at); G.f = [...o.f]; G.s = o.s; G.q = o.q.map((v) => [...v]); G.sel = 0; G.fi = 0; dirty = true; }
 /* ── 화면 이동 ── */
-function go(mode, i) { stopSong(); if (A.micOn()) A.deaf(); const was = G.mode; G.mode = mode; document.body.dataset.mode = mode; G.done = false; G.hint = 0; G.over = false; G.shot = 0; say("");
-  if (mode === "note") { if (i !== undefined) G.i = Math.max(0, Math.min(TASKS.length - 1, i)); save.page = G.i; keep(); const k = T(); load({ at: k.at, ...k.st }); G.pool = 0; G.tool = !k.lock.includes("s") ? "bow" : !k.lock.includes("q") ? "fin" : "sand"; sand.spread(); sand.scatter(); if (k.kind === "hear") G.drive = false; else if (was === "cover") G.drive = true; }
+function go(mode, i) { stopSong(); if (A.micOn()) A.deaf(); const was = G.mode, carry = was === "cover" || (G.done && mode === "note"); G.off = 0; G.mode = mode; document.body.dataset.mode = mode; G.done = false; G.hint = 0; G.over = false; G.shot = 0; say("");
+  if (mode === "note") { if (i !== undefined) G.i = Math.max(0, Math.min(TASKS.length - 1, i)); save.page = G.i; keep(); const k = T(); load({ at: k.at, ...k.st }); G.pool = 0; G.tool = !k.lock.includes("s") ? "bow" : !k.lock.includes("q") ? "fin" : "sand"; sand.spread(); sand.scatter(); if (k.kind === "hear") G.drive = false; else if (carry) G.drive = true; }
   if (mode === "free") { G.tool = "bow"; sand.spread(); if (was === "cover") { load({ at: "sq", f: [400], s: 0, q: [] }); G.drive = true; } }
   if (mode === "song") { G.drive = false; sand.spread(); }
   G.off = 0; A.play("page"); ui(); $("#lab").scrollIntoView?.({ block: "start" }); }
