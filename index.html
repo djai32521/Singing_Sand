@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>노래하는 모래 — 소리의 높이로 모래 무늬를 만드는 진동 퍼즐</title>
+<meta name="description" content="금속판에 모래를 뿌리고 소리를 내면 모래가 스스로 그림을 그립니다. 높이를 돌리고, 활을 옮기고, 손가락으로 짚어 무늬를 만드는 무료 진동 퍼즐입니다. 판의 고유 진동을 실제로 계산합니다. 설치와 API 키 없이 PC와 휴대폰에서 됩니다.">
+<link rel="canonical" href="https://djai32521.github.io/Singing_Sand/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="노래하는 모래 — 같은 소리인데 그림이 바뀝니다">
+<meta property="og:description" content="소리의 높이와 짚는 자리로 모래 무늬를 만드는 진동 퍼즐. 설치 없이 바로.">
+<meta property="og:url" content="https://djai32521.github.io/Singing_Sand/">
+<meta property="og:image" content="https://djai32521.github.io/Singing_Sand/og.png">
+<meta name="theme-color" content="#0d0f10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23333c42' d='M0 0h32v32H0z'/><path d='M2 2l28 28M30 2L2 30' stroke='%23f3e3bd' stroke-width='4'/><path d='M9 1.500h14' stroke='%23ff6a3d' stroke-width='3'/></svg>">
+<link rel="preload" href="font/Orbit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="cover">
+<div id="live" class="vh" role="status" aria-live="polite"></div>
+<main id="lab">
+  <nav id="tabs"><button data-go="note" data-i="note"></button><button data-go="free" data-i="free"></button><button data-go="song" data-i="song"></button><button id="bOpt" data-i="opts"></button></nav>
+  <section id="paper"></section>
+  <div id="bench"><canvas id="cv" tabindex="0"></canvas><p id="say" hidden></p></div>
+  <section id="rig">
+    <div id="scope"><canvas id="wave" aria-hidden="true"></canvas><div id="meter"><span data-i="shake"></span><i><b></b></i></div></div>
+    <div id="dials"></div>
+    <div id="acts"><button id="bRing" class="go"></button></div>
+    <div id="tools" role="toolbar"></div>
+  </section>
+  <section id="cover"><h1 data-i="app">노래하는 모래</h1><p data-i="tag"></p><div><button id="bStart" class="go"></button><button id="bFree" data-i="free"></button></div></section>
+</main>
+<section class="how"><div><h2 data-i="howT"></h2><ol><li data-i="how1"></li><li data-i="how2"></li><li data-i="how3"></li></ol></div><div><h2 data-i="keysT"></h2><p data-i="keysM"></p><p data-i="keysF"></p><p data-i="keysK"></p></div><div><h2 data-i="sciT"></h2><p data-i="sciD"></p></div></section>
+<aside id="ad-slot" hidden></aside>
+<footer><span data-i="foot"></span> <a href="https://github.com/djai32521/Singing_Sand" target="_blank" rel="noopener">GitHub</a>
+</footer>
+<dialog id="dOpt"><h2 data-i="opts"></h2><label><span data-i="vol"></span><input id="oVol" type="range" min="0" max="1" step="0.05"></label><div class="opts"><button id="oSnd"></button><button id="oCalm"></button><button id="oLang" data-i="lang"></button><button id="oKey" data-i="key"></button><button id="oFresh" data-i="fresh"></button></div><form method="dialog"><button class="go" data-i="close"></button></form></dialog>
+<dialog id="dKey"><form method="dialog"><h2 data-i="keyT"></h2><p data-i="keyD"></p><label>API Key<input id="kIn" type="password" autocomplete="off"></label><label><span data-i="model"></span><select id="kSel"><option value="gemini-4-neon" data-i="mNeon"></option><option value="gemini-4-carbon" data-i="mCarbon"></option><option value="gemini-helium" data-i="mHelium"></option><option value="custom" data-i="mCustom"></option></select></label><input id="kMod" placeholder="gemini-…" aria-label="model" hidden><div class="opts"><button id="kOk" value="ok" class="go" data-i="save"></button><button value="no" data-i="close"></button></div></form></dialog>
+<dialog id="dAsk"><form method="dialog"><h2 data-i="freshQ"></h2><div class="opts"><button value="yes" class="go" data-i="yes"></button><button value="no" data-i="close"></button></div></form></dialog>
+<dialog id="dIdx"><h2 data-i="index"></h2><div id="idx"></div><form method="dialog"><button class="go" data-i="close"></button></form></dialog>
+<noscript>이 게임은 자바스크립트가 필요합니다. JavaScript is required.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
