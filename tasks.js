@@ -5,7 +5,7 @@ import { plate, field, rim, tones } from "./plates.js"; import { target, judge, 
 export const TASKS = [
   { id: "x", at: "sq", kind: "shape", lock: "sq", st: { f: [232], s: 0.125, q: [] }, goal: { f: [160], s: 0.125, q: [] } },
   { id: "dia", at: "sq", kind: "shape", lock: "fq", st: { f: [160], s: 0.125, q: [] }, goal: { f: [160], s: 0, q: [] } },
-  { id: "finger", at: "sq", kind: "shape", lock: "fs", fing: 1, st: { f: [400], s: 0.07, q: [] }, goal: { f: [400], s: 0.07, q: [[0.36, 0.36]] } },
+  { id: "finger", at: "sq", kind: "shape", lock: "fs", fing: 1, st: { f: [400], s: 0.048, q: [] }, goal: { f: [400], s: 0.048, q: [[0.36, 0.36]] } },
   { id: "four", at: "sq", kind: "zone", lock: "q", two: 1, st: { f: [200, 520], s: 0.08, q: [] }, zone: [[0.25, 0.25, 0.1], [0.75, 0.25, 0.1], [0.75, 0.75, 0.1], [0.25, 0.75, 0.1]], need: 0.7, goal: { f: [160, 320], s: 0, q: [] } },
   { id: "v3", at: "re", kind: "shape", lock: "q", st: { f: [250], s: 0.0488, q: [] }, goal: { f: [360], s: 0, q: [] } },
   { id: "h2", at: "re", kind: "shape", lock: "q", st: { f: [420], s: 0.3553, q: [] }, goal: { f: [304], s: 0, q: [] } },
